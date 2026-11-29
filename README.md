@@ -19,4 +19,4 @@ Mobile-friendly vegetable ordering website for a limited local delivery area in 
 Until the D1 binding and secret are configured, the price panel and live prices will not work. Never put the admin password in website code or GitHub.
 
 ## Delivery area
-The intended service area is a strict 2 km radius from the operator's home/base location. The exact base coordinates have not yet been provided/configured, so automatic address-level distance enforcement remains to be completed once that location is supplied. Do not treat all of Lahore as serviceable.
+The intended service area is a strict 5 km radius from the operator's home/base location. The exact base coordinates have not yet been provided/configured, so automatic address-level distance enforcement remains to be completed once that location is supplied. Do not treat all of Lahore as serviceable.
