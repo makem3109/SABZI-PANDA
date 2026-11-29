@@ -36,7 +36,10 @@ const items=[
 {name:'Peas',cat:'Beans & Pods',emoji:'🫛'},{name:'Green Beans',cat:'Beans & Pods',emoji:'🫛'},{name:'Cluster Beans (Guar)',cat:'Beans & Pods',emoji:'🫛'},{name:'Broad Beans (Bakla)',cat:'Beans & Pods',emoji:'🫛'},{name:'Lobia Pods',cat:'Beans & Pods',emoji:'🫛'},
 {name:'Corn (Makai)',cat:'Seasonal & Specialty',emoji:'🌽'},{name:'Mushroom',cat:'Seasonal & Specialty',emoji:'🍄'},{name:'Raw Banana',cat:'Seasonal & Specialty',emoji:'🍌'},{name:'Drumstick (Sohanjna)',cat:'Seasonal & Specialty',emoji:'🌿'},{name:'Ivy Gourd (Kundru)',cat:'Seasonal & Specialty',emoji:'🥒'},{name:'Chayote (Chow Chow)',cat:'Seasonal & Specialty',emoji:'🥒'},{name:'Jackfruit (Kathal)',cat:'Seasonal & Specialty',emoji:'🍈'}
 ];
-let category='All',cart={};
+let category='All',cart={},priceMap={};
+function productId(name){return name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
+function productUnit(name){return ['Coriander (Dhania)','Mint (Podina)','Spinach (Palak)','Mustard Greens (Sarson)','Fenugreek (Methi)','Amaranth (Chaulai)','Bathua','Dill (Soya)','Spring Onion'].includes(name)?'bunch':name==='Lettuce'?'piece':name==='Mushroom'?'pack':'kg'}
+async function loadPrices(){try{const r=await fetch('/api/prices',{cache:'no-store'});if(r.ok){priceMap=await r.json();renderProducts();updateCart()}}catch(e){console.warn('Prices could not be refreshed',e)}}
 function renderProducts(){
  const q=document.getElementById('search').value.trim().toLowerCase();
  const filtered=items.filter(x=>(category==='All'||x.cat===category)&&x.name.toLowerCase().includes(q));
@@ -49,7 +52,7 @@ function renderProducts(){
   const name=document.createElement('h3');name.textContent=x.name;
   const note=document.createElement('small');note.textContent='Seasonal availability varies';
   const row=document.createElement('div');row.className='price-row';
-  const price=document.createElement('span');price.className='price';price.textContent='Price on WhatsApp';
+  const price=document.createElement('span');price.className='price';const saved=priceMap[productId(x.name)];price.textContent=saved?'Rs. '+Number(saved.price).toLocaleString('en-PK')+' / '+saved.unit:'Price being updated';
   const add=document.createElement('button');add.className='add';add.type='button';add.dataset.addItem=x.name;add.setAttribute('aria-label','Add '+x.name+' to cart');add.textContent='+';
   row.append(price,add);card.append(pic,name,note,row);host.append(card);
  });
@@ -67,7 +70,7 @@ function updateCart(){
   const item=items.find(i=>i.name===name);if(!item)return;
   const line=document.createElement('div');line.className='cart-line';
   const label=document.createElement('span');label.textContent=item.emoji+' '+name;
-  const small=document.createElement('small');small.textContent='Price confirmed on WhatsApp';label.append(document.createElement('br'),small);
+  const small=document.createElement('small');const saved=priceMap[productId(name)];small.textContent=saved?'Rs. '+Number(saved.price).toLocaleString('en-PK')+' / '+saved.unit:'Price being updated';label.append(document.createElement('br'),small);
   const qty=document.createElement('span');qty.className='qty';
   const minus=document.createElement('button');minus.type='button';minus.dataset.changeQty=name;minus.dataset.delta='-1';minus.textContent='−';
   const plus=document.createElement('button');plus.type='button';plus.dataset.changeQty=name;plus.dataset.delta='1';plus.textContent='+';
@@ -75,7 +78,7 @@ function updateCart(){
   const total=document.createElement('b');total.textContent='× '+n;
   line.append(label,qty,total);host.append(line);
  });
- document.getElementById('total').textContent='Prices confirmed on WhatsApp';
+ const totalAmount=lines.reduce((sum,[name,n])=>sum+(Number(priceMap[productId(name)]?.price)||0)*n,0);document.getElementById('total').textContent=lines.every(([name])=>priceMap[productId(name)])?'Total: Rs. '+totalAmount.toLocaleString('en-PK'):'Some prices are not available yet';
 }
 document.getElementById('cart-items').addEventListener('click',e=>{const b=e.target.closest('button[data-change-qty]');if(b)changeQty(b.dataset.changeQty,Number(b.dataset.delta))});function openCart(){document.getElementById('cart-panel').classList.add('open')}function closeCart(){document.getElementById('cart-panel').classList.remove('open')}
 function sendOrder(){
@@ -83,7 +86,7 @@ function sendOrder(){
  if(!lines.length){alert('Your cart is empty. Please add vegetables first.');return}
  const message='Hello Sabzi Panda! I would like to order:\n\n'+lines.map(([name,n])=>name+' x '+n).join('\n')+'\n\nPlease confirm today’s availability, prices, delivery charges, and my delivery address.';
  window.open('https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(message),'_blank','noopener');
-}document.getElementById('year').textContent=new Date().getFullYear();renderProducts();updateCart();
+}document.getElementById('year').textContent=new Date().getFullYear();renderProducts();updateCart();loadPrices();
 </script>
 </body>
 </html>
