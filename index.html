@@ -88,10 +88,10 @@ const ICONS={
 'Mint (Podina)':'<svg viewBox="0 0 100 100"><path d="M50 94V16" stroke="#1b7a3a" stroke-width="4" stroke-linecap="round"/><g fill="#2fb36a" stroke="#1b7a3a" stroke-width="2"><ellipse cx="32" cy="70" rx="18" ry="10" transform="rotate(-30 32 70)"/><ellipse cx="68" cy="70" rx="18" ry="10" transform="rotate(30 68 70)"/><ellipse cx="32" cy="46" rx="16" ry="9" transform="rotate(-30 32 46)"/><ellipse cx="68" cy="46" rx="16" ry="9" transform="rotate(30 68 46)"/><ellipse cx="50" cy="20" rx="9" ry="14"/></g></svg>',
 'Cauliflower':'<svg viewBox="0 0 100 100"><path d="M10 52Q14 84 50 92Q86 84 90 52Q70 70 50 70Q30 70 10 52Z" fill="#66bb6a" stroke="#2e7d32" stroke-width="2.5"/><g fill="#fffdf5" stroke="#b9b39a" stroke-width="2.5"><circle cx="32" cy="46" r="17"/><circle cx="52" cy="34" r="19"/><circle cx="70" cy="48" r="17"/><circle cx="50" cy="56" r="17"/></g></svg>'
 };
-let category='All',cart={},priceMap={};
+let category='All',cart={},priceMap={potato:{price:100,unit:'kg'}};
 function productId(name){return name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
 function productUnit(name){return ['Coriander (Dhania)','Mint (Podina)','Spinach (Palak)'].includes(name)?'bunch':'kg'}
-async function loadPrices(){try{const r=await fetch('/api/prices',{cache:'no-store'});if(r.ok){priceMap=await r.json();renderProducts();updateCart()}}catch(e){console.warn('Prices could not be refreshed',e)}}
+async function loadPrices(){try{const r=await fetch('/api/prices',{cache:'no-store'});if(r.ok){priceMap={...priceMap,...await r.json()};renderProducts();updateCart()}}catch(e){console.warn('Prices could not be refreshed',e)}}
 function renderProducts(){
  const q=document.getElementById('search').value.trim().toLowerCase();
  const filtered=items.filter(x=>(category==='All'||x.cat===category)&&x.name.toLowerCase().includes(q));
