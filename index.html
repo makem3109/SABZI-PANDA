@@ -38,7 +38,8 @@ body{background:#fff;color:#222;font-family:Arial,Helvetica,sans-serif}
 .support-links a,.wa-float,.cart-box,.close{border-radius:4px;box-shadow:none}
 .wa-float:hover{transform:none}
 .top{background:#198754}
-
+.veg-svg{display:block;width:92px;height:92px}.veg-svg svg{width:100%;height:100%;display:block}
+@media(max-width:420px){.veg-svg{width:72px;height:72px}}
 </style>
 </head>
 <body>
@@ -75,6 +76,18 @@ const items=[
 {name:'Mint (Podina)',cat:'Leafy Greens',emoji:'🌿'},
 {name:'Cauliflower',cat:'Cabbage & Cauliflower',emoji:'🥦'}
 ];
+/* Simple flat icons for vegetables that have no correct emoji (static, trusted markup) */
+const ICONS={
+'Ginger':'<svg viewBox="0 0 100 100"><path d="M14 56Q10 44 22 42L30 40Q34 26 46 30Q54 20 64 32Q78 30 78 42Q92 42 88 56Q90 68 76 66Q70 78 58 70Q48 80 38 70Q22 74 22 64Q10 66 14 56Z" fill="#d9a85f" stroke="#a9742f" stroke-width="2.5"/><path d="M30 50H44M52 46H68M40 60H58" stroke="#a9742f" stroke-width="2" stroke-linecap="round"/></svg>',
+'Radish':'<svg viewBox="0 0 100 100"><g fill="#4caf50" stroke="#2f7d32" stroke-width="2"><path d="M50 34Q30 20 20 4Q44 10 50 30Z"/><path d="M50 34Q48 14 54 2Q62 18 52 34Z"/><path d="M50 34Q70 20 80 6Q58 12 50 32Z"/></g><path d="M38 34Q50 30 62 34Q66 60 54 92Q50 98 46 92Q34 60 38 34Z" fill="#fafafa" stroke="#9e9e9e" stroke-width="2.5"/></svg>',
+'Green Chilli':'<svg viewBox="0 0 100 100"><path d="M26 22Q18 16 24 10Q34 12 36 20Q70 24 82 52Q88 74 90 90Q60 82 44 56Q34 40 26 22Z" fill="#43a047" stroke="#1b5e20" stroke-width="2.5"/><path d="M28 18Q30 10 34 6" stroke="#1b5e20" stroke-width="4" stroke-linecap="round" fill="none"/></svg>',
+'Okra (Bhindi)':'<svg viewBox="0 0 100 100"><g fill="#4f9a3a" stroke="#2f6b25" stroke-width="2"><path d="M30 20Q22 55 40 88Q46 60 42 22Z"/><path d="M55 18Q50 55 66 90Q74 55 66 20Z"/></g><g fill="#2f6b25"><rect x="28" y="12" width="16" height="9" rx="3"/><rect x="54" y="10" width="14" height="9" rx="3"/></g><path d="M36 30Q38 55 40 80M62 30Q64 55 66 82" stroke="#2f6b25" stroke-width="1.5" fill="none"/></svg>',
+'Bottle Gourd (Lauki)':'<svg viewBox="0 0 100 100"><path d="M46 8Q54 8 54 18Q54 32 66 44Q82 62 72 82Q62 94 50 94Q38 94 28 82Q18 62 34 44Q46 32 46 18Z" fill="#b9d98a" stroke="#6f9a3f" stroke-width="2.5"/><path d="M50 8V4" stroke="#6f9a3f" stroke-width="4" stroke-linecap="round"/><path d="M42 60Q40 74 46 84" stroke="#e5f2c8" stroke-width="3" fill="none" stroke-linecap="round"/></svg>',
+'Pumpkin (Kaddu)':'<svg viewBox="0 0 100 100"><path d="M50 22Q86 18 90 54Q88 86 50 90Q12 86 10 54Q14 18 50 22Z" fill="#f2a03d" stroke="#b8651b" stroke-width="2.5"/><path d="M50 22Q38 54 50 90M50 22Q62 54 50 90M32 26Q18 54 30 86M68 26Q82 54 70 86" stroke="#c8741e" stroke-width="2" fill="none"/><rect x="46" y="8" width="8" height="16" rx="3" fill="#5d7f2c"/></svg>',
+'Coriander (Dhania)':'<svg viewBox="0 0 100 100"><path d="M50 94V50" stroke="#2e7d32" stroke-width="4" stroke-linecap="round"/><g fill="#66bb6a" stroke="#2e7d32" stroke-width="2"><path d="M50 52Q28 52 24 34Q44 30 50 52Z"/><path d="M50 52Q72 52 76 34Q56 30 50 52Z"/><path d="M50 36Q34 30 34 14Q50 14 50 36Z"/><path d="M50 36Q66 30 66 14Q50 14 50 36Z"/><path d="M50 68Q32 70 26 56Q44 52 50 68Z"/><path d="M50 68Q68 70 74 56Q56 52 50 68Z"/></g></svg>',
+'Mint (Podina)':'<svg viewBox="0 0 100 100"><path d="M50 94V16" stroke="#1b7a3a" stroke-width="4" stroke-linecap="round"/><g fill="#2fb36a" stroke="#1b7a3a" stroke-width="2"><ellipse cx="32" cy="70" rx="18" ry="10" transform="rotate(-30 32 70)"/><ellipse cx="68" cy="70" rx="18" ry="10" transform="rotate(30 68 70)"/><ellipse cx="32" cy="46" rx="16" ry="9" transform="rotate(-30 32 46)"/><ellipse cx="68" cy="46" rx="16" ry="9" transform="rotate(30 68 46)"/><ellipse cx="50" cy="20" rx="9" ry="14"/></g></svg>',
+'Cauliflower':'<svg viewBox="0 0 100 100"><path d="M10 52Q14 84 50 92Q86 84 90 52Q70 70 50 70Q30 70 10 52Z" fill="#66bb6a" stroke="#2e7d32" stroke-width="2.5"/><g fill="#fffdf5" stroke="#b9b39a" stroke-width="2.5"><circle cx="32" cy="46" r="17"/><circle cx="52" cy="34" r="19"/><circle cx="70" cy="48" r="17"/><circle cx="50" cy="56" r="17"/></g></svg>'
+};
 let category='All',cart={},priceMap={};
 function productId(name){return name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
 function productUnit(name){return ['Coriander (Dhania)','Mint (Podina)','Spinach (Palak)'].includes(name)?'bunch':'kg'}
@@ -87,7 +100,8 @@ function renderProducts(){
  filtered.forEach(x=>{
   const card=document.createElement('article');card.className='product';
   const pic=document.createElement('div');pic.className='product-pic';
-  const emoji=document.createElement('span');emoji.className='veg-emoji';emoji.textContent=x.emoji;pic.append(emoji);
+  if(ICONS[x.name]){const ic=document.createElement('span');ic.className='veg-svg';ic.innerHTML=ICONS[x.name];pic.append(ic)}
+  else{const emoji=document.createElement('span');emoji.className='veg-emoji';emoji.textContent=x.emoji;pic.append(emoji)}
   const name=document.createElement('h3');name.textContent=x.name;
   const note=document.createElement('small');note.textContent='Seasonal availability varies';
   const row=document.createElement('div');row.className='price-row';
@@ -108,7 +122,7 @@ function updateCart(){
  lines.forEach(([name,n])=>{
   const item=items.find(i=>i.name===name);if(!item)return;
   const line=document.createElement('div');line.className='cart-line';
-  const label=document.createElement('span');label.textContent=item.emoji+' '+name;
+  const label=document.createElement('span');label.textContent=(ICONS[name]?'':item.emoji+' ')+name;
   const small=document.createElement('small');const saved=priceMap[productId(name)];small.textContent=saved?'Rs. '+Number(saved.price).toLocaleString('en-PK')+' / '+saved.unit:'Price being updated';label.append(document.createElement('br'),small);
   const qty=document.createElement('span');qty.className='qty';
   const minus=document.createElement('button');minus.type='button';minus.dataset.changeQty=name;minus.dataset.delta='-1';minus.textContent='−';
