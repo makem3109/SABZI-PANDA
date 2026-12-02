@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" role="img" aria-labelledby="title">
+<title id="title">Sabzi Panda with a basket of fresh vegetables</title>
+<rect width="900" height="620" rx="36" fill="#f8fcf4"/>
+<path d="M0 455 Q210 385 420 465 T900 445 V620 H0Z" fill="#e6f5d8"/>
+<path d="M80 130 Q35 90 45 48 Q105 55 116 118 Q105 155 80 130Z" fill="#83c94b"/>
+<path d="M790 135 Q850 85 860 42 Q795 52 770 115 Q770 150 790 135Z" fill="#83c94b"/>
+<g stroke="#171717" stroke-width="13" stroke-linejoin="round">
+<path d="M260 190 C220 115 270 55 340 82 C380 18 485 18 525 82 C600 50 655 125 610 200" fill="#171717"/>
+<path d="M250 170 C250 95 325 48 390 80 C440 30 525 55 550 105 C620 105 650 165 625 230 C650 315 620 420 550 470 L310 470 C235 420 215 300 250 170Z" fill="#fff"/>
+<ellipse cx="350" cy="220" rx="47" ry="61" fill="#171717"/>
+<ellipse cx="525" cy="220" rx="47" ry="61" fill="#171717"/>
+<circle cx="362" cy="224" r="12" fill="#fff" stroke="none"/>
+<circle cx="513" cy="224" r="12" fill="#fff" stroke="none"/>
+<path d="M420 275 Q438 260 455 275 Q448 298 438 298 Q427 297 420 275Z" fill="#171717"/>
+<path d="M438 298 Q430 325 405 322 M438 298 Q450 325 474 322" fill="none" stroke-width="9"/>
+<path d="M260 365 Q185 335 195 270 Q205 225 260 245 L340 350" fill="#171717"/>
+<path d="M605 360 Q680 330 660 265 Q648 220 595 245 L535 350" fill="#171717"/>
+<path d="M315 420 Q350 380 400 405 L490 405 Q545 380 585 425 L600 500 Q450 550 300 500Z" fill="#171717"/>
+<path d="M330 470 Q450 430 570 470 L550 555 Q450 585 350 555Z" fill="#fff"/>
+</g>
+<g stroke="#98602d" stroke-width="9" stroke-linejoin="round">
+<path d="M290 365 Q450 330 610 365 L575 510 Q450 555 325 510Z" fill="#d99b4d"/>
+<path d="M290 365 Q450 410 610 365" fill="none"/>
+<path d="M325 405 Q450 445 575 405 M315 450 Q450 490 585 450 M335 492 Q450 525 565 492" fill="none" stroke-width="5"/>
+</g>
+<g stroke="#287b35" stroke-width="7" stroke-linejoin="round">
+<path d="M390 365 Q355 270 380 220 Q430 240 420 355Z" fill="#4fae46"/>
+<path d="M430 365 Q425 245 470 205 Q505 270 465 365Z" fill="#68bd48"/>
+<path d="M470 365 Q495 265 545 250 Q550 325 500 375Z" fill="#3f9d3e"/>
+<path d="M360 360 Q315 285 330 245 Q380 260 395 350Z" fill="#76c94b"/>
+</g>
+<g stroke="#b83d2e" stroke-width="7">
+<circle cx="405" cy="360" r="48" fill="#ee5544"/>
+<circle cx="505" cy="360" r="48" fill="#e94b3d"/>
+<path d="M405 315 l-14 -18 22 9 16 -11 -4 20 M505 315 l-14 -18 22 9 16 -11 -4 20" fill="#4d9d39" stroke="#287b35"/>
+</g>
+<g stroke="#267d39" stroke-width="7" stroke-linejoin="round">
+<path d="M610 510 Q625 405 700 390 Q725 465 645 535Z" fill="#54ae48"/>
+<path d="M625 525 Q680 420 750 440 Q740 515 650 550Z" fill="#7bc94c"/>
+<path d="M250 500 Q210 430 165 455 Q170 525 250 540Z" fill="#6fbd45"/>
+</g>
+<g stroke="#98602d" stroke-width="5">
+<path d="M145 510 Q170 465 205 510 Q220 550 175 560 Q130 555 145 510Z" fill="#f3b93e"/>
+<path d="M700 525 Q735 475 775 515 Q790 555 750 565 Q705 565 700 525Z" fill="#f1c34d"/>
+</g>
+</svg>
